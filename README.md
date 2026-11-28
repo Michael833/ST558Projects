@@ -3,6 +3,7 @@
 ## Project 1:
 A function to use API data from Census to request specific variables from specific years, then display the resulting data with graphs.
 
+[Project 1 Webpage](https://michael833.github.io/ST558Projects/Project1.html)
 
 ## Project 2:
 
@@ -28,3 +29,5 @@ The data originates from an expansive student census profile documenting baselin
 ### Project Overview
 This Final Project was going to use the same dataset as project 2, but I don't feel like the modeling was working well on that data due to missingness and outliers, as well as weak predictor variables. I decided to use a new dataset instead.
 The NHANES datasets are collected by the CDC as part of the monitoring of American's health. This specific dataset was sent out by Dr. Laura Callis on the EAPost list serve about 2 weeks ago, and I flagged that email for post-semester inspection to look at the datasets it included. I'm glad I did.
+
+[Final Project Webpage](https://michael833.github.io/ST558Projects/Project3.html)

@@ -6,14 +6,17 @@ RUN apt-get update -qq && apt-get install -y  libssl-dev  libcurl4-gnutls-dev  l
     
     
 # install plumber, GGally
-RUN R -e "install.packages(c('dplyr', 'tidyr', 'ranger', 'recipes', 'parsnip', 'workflows'))"
+RUN R -e "install.packages(c('tidyverse', 'tidymodels', 'ranger'))"
+
+# Set working dir
+WORKDIR /app
 
 # copy myAPI.R from the current directory into the container
 COPY API.R API.R
 COPY data/NHANES_EnergyDrinks_BP_ages18-29.csv NHANES_EnergyDrinks_BP_ages18-29.csv
 COPY Project3_files/figure-html/unnamed-chunk-8-1.png unnamed-chunk-8-1.png
 
-WORKDIR /app
+
 
 # open port to traffic
 EXPOSE 8000

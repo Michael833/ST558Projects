@@ -126,5 +126,5 @@ function(){
 #http://127.0.0.1:8000/tree
 
 # 8. Start the Plumber API server
-#pr("API.R") |>
-  #pr_run(host = "0.0.0.0", port = 8000)
+pr("API.R") |>
+  pr_run(host = "0.0.0.0", port = 8000)

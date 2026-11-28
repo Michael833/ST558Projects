@@ -1,5 +1,5 @@
 ---
-title: "Project 3"
+title: "Final Project"
 author: "Michael Costello"
 format: html
 editor: source

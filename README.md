@@ -21,3 +21,10 @@ The data originates from an expansive student census profile documenting baselin
 *Sidebar Panel:* Use the checkboxes and sliders to select the subset of the data you want, then use the action button to update the request from the full dataset.
 *Data Download Tab:* Download a filtered spreadsheet of the data you selected from the sidebar.
 *Data Exploration Tab:* View some graphs, tables, and metrics on various combinations of variables you chose.
+
+
+## Final Project:
+
+### Project Overview
+This Final Project was going to use the same dataset as project 2, but I don't feel like the modeling was working well on that data due to missingness and outliers, as well as weak predictor variables. I decided to use a new dataset instead.
+The NHANES datasets are collected by the CDC as part of the monitoring of American's health. This specific dataset was sent out by Dr. Laura Callis on the EAPost list serve about 2 weeks ago, and I flagged that email for post-semester inspection to look at the datasets it included. I'm glad I did.

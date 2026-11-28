@@ -27,10 +27,10 @@ get_mode <- function(dsvar) {
   unqvar <- unique(na.omit(dsvar))
   unqvar[which.max(tabulate(match(dsvar, unqvar)))]
 }
-default_age         <- mean(NHANES$Age)
-default_caffeine    <- mean(NHANES$Caffeine_mg)
-default_diastolic   <- mean(NHANES$Diastolic_BP)
-default_pulse       <- mean(NHANES$Pulse)
+default_age         <- round(mean(NHANES$Age), 0)
+default_caffeine    <- round(mean(NHANES$Caffeine_mg), 0)
+default_diastolic   <- round(mean(NHANES$Diastolic_BP), 0)
+default_pulse       <- round(mean(NHANES$Pulse), 0)
 
 default_sex         <- as.character(get_mode(NHANES$Sex))
 default_energydrink <- as.character(get_mode(NHANES$EnergyDrink))
@@ -49,6 +49,7 @@ final_spec <- rand_forest(mtry = 4, min_n = 25, trees = 500) |>
   set_mode("regression")
 
   # Final Workflow
+set.seed(10122015)
 final_fit <- workflow() |>
   add_recipe(final_rec) |>
   add_model(final_spec) |>
@@ -60,12 +61,12 @@ final_fit <- workflow() |>
 #* @apiDescription Project 3 API Assignment Page
 
 #* Predict systolic BP
-#* @param age Patient's age
-#* @param sex Patient's sex
-#* @param energydrink Patient took energy drink
-#* @param caffeine Mgs of caffeine taken by patient
-#* @param diastolic Patient's diastolic BP
-#* @param pulse Patient's pulse rate
+#* @param age Patient's age:
+#* @param sex Patient's sex (use Male of Female with capital letter):
+#* @param energydrink Did the patient take an energy drink? (Yes, No):
+#* @param caffeine Mgs of caffeine taken by patient:
+#* @param diastolic Patient's diastolic BP:
+#* @param pulse Patient's pulse rate:
 
 #* @get /pred
 function(
@@ -79,12 +80,12 @@ function(
 ) {
   #Create values that I can feed into the model
   prediction_NHANES <- tibble(
-    Age = as.numeric(age),
-    Caffeine_mg = as.numeric(caffeine),
-    Diastolic_BP = as.numeric(diastolic),
-    Pulse = as.numeric(pulse),
-    Sex = factor(sex, levels = levels(NHANES$Sex)),
-    EnergyDrink = factor(energydrink, levels = levels(NHANES$EnergyDrink))
+    Age = round(as.numeric(age), 0),
+    Caffeine_mg = round(as.numeric(caffeine), 0),
+    Diastolic_BP = round(as.numeric(diastolic), 0),
+    Pulse = round(as.numeric(pulse), 0),
+    Sex = as.character(sex),
+    EnergyDrink = as.character(energydrink)
   )
   
   pred <- predict(final_fit, new_data = prediction_NHANES)
@@ -95,9 +96,9 @@ function(
   )
 }
 #http://localhost:8000/pred?parameter=num1&parameter=num2&...
-#http://127.0.0.1:15331/pred?age=23&sex=Female&energydrink=No&caffeine=75&diastolic=69&pulse=73
-#http://127.0.0.1:15331/pred?age=25&sex=Female&energydrink=Yes&caffeine=95&diastolic=60&pulse=82
-#http://127.0.0.1:15331/pred?age=29&sex=Male&energydrink=Yes&caffeine=0&diastolic=69&pulse=60
+#http://127.0.0.1:8000/pred?age=23&sex=Female&energydrink=No&caffeine=75&diastolic=69&pulse=73
+#http://127.0.0.1:8000/pred?age=25&sex=Female&energydrink=Yes&caffeine=95&diastolic=60&pulse=82
+#http://127.0.0.1:8000/pred?age=29&sex=Male&energydrink=Yes&caffeine=0&diastolic=69&pulse=60
 
 
 # 6. Set up the who-and-where API
@@ -110,18 +111,19 @@ function(){
   )
 }
 #http://localhost:8000/info
-#http://127.0.0.1:14306/info
+#http://127.0.0.1:8000/info
 
 
 # 7. Set up the who-and-where API
 #* View the regression tree plot
-#* @serializer png
+#* @serializer contentType list(type="image/png")
 #* @get /tree
 function(){
-  readBin("tree_plot.png", "raw", n = file.info("tree_plot.png")$size)
+  img_path <- "Project3_files/figure-html/unnamed-chunk-8-1.png"
+  readBin(img_path, "raw", n = file.info(img_path)$size)
 }
 #http://localhost:8000/tree
-#http://127.0.0.1:14306/tree
+#http://127.0.0.1:31741/tree
 
 # 8. Start the Plumber API server
 #pr("API.R") |>

@@ -6,12 +6,12 @@ RUN apt-get update -qq && apt-get install -y  libssl-dev  libcurl4-gnutls-dev  l
     
     
 # install plumber, GGally
-RUN R -e "install.packages(c('plumber', 'dplyr', 'tidyr', 'ranger', 'recipes', 'parsnip', 'workflows'))"
+RUN R -e "install.packages(c('dplyr', 'tidyr', 'ranger', 'recipes', 'parsnip', 'workflows'))"
 
 # copy myAPI.R from the current directory into the container
-COPY API.R /app/API.R
-COPY /data/NHANES_EnergyDrinks_BP_ages18-29.csv /app/NHANES_EnergyDrinks_BP_ages18-29.csv
-COPY Project3_files/figure-html/unnamed-chunk-8-1.png /app/unnamed-chunk-8-1.png
+COPY API.R API.R
+COPY data/NHANES_EnergyDrinks_BP_ages18-29.csv NHANES_EnergyDrinks_BP_ages18-29.csv
+COPY Project3_files/figure-html/unnamed-chunk-8-1.png unnamed-chunk-8-1.png
 
 WORKDIR /app
 

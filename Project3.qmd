@@ -1,5 +1,5 @@
 ---
-title: "Project3"
+title: "Project 3"
 author: "Michael Costello"
 format: html
 editor: source
@@ -30,7 +30,7 @@ First I want to pull in this NHANES data of 18 to 29 year-olds:
 NHANES <- read.csv("data/NHANES_EnergyDrinks_BP_ages18-29.csv", na.strings = c("", "NA"))
 ```
 
-Because this data is not administrative data, nearly all of the cells have values. I'm going to drop the several without pulse rates, and then the admin variables that I don't understand, Cycle and RecallDays.
+Because this data is quasi administrative data, nearly all of the cells have values. I'm going to drop the several without pulse rates, and then the admin variables that I don't understand, Cycle and RecallDays.
 
 ```{r}
 NHANES <- NHANES |>
@@ -198,7 +198,7 @@ bind_rows(
 )
 ```
 
-Okay, so the best is the random forest model, and so I will fit that on the entire dataset.
+Okay, so the best model, using RMSE (or, as it turns out, Mean Abs Error) is the random forest model, and so I will fit that on the entire dataset.
 
 ```{r}
 set.seed(10122015)

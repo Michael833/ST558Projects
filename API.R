@@ -14,7 +14,7 @@ library(ranger)
 
 
 # 1. Starting by pulling in my dataset, NHANES. 
-NHANES <- read.csv("data/NHANES_EnergyDrinks_BP_ages18-29.csv", na.strings = c("", "NA")) |>
+NHANES <- read.csv("/app/NHANES_EnergyDrinks_BP_ages18-29.csv", na.strings = c("", "NA")) |>
   select(-Cycle, -RecallDays) |>
   mutate(across(c(Sex, EnergyDrink), as.factor)) |>
   tidyr::drop_na(Pulse)
@@ -119,11 +119,11 @@ function(){
 #* @serializer contentType list(type="image/png")
 #* @get /tree
 function(){
-  img_path <- "Project3_files/figure-html/unnamed-chunk-8-1.png"
+  img_path <- "/app/unnamed-chunk-8-1.png"
   readBin(img_path, "raw", n = file.info(img_path)$size)
 }
 #http://localhost:8000/tree
-#http://127.0.0.1:31741/tree
+#http://127.0.0.1:8000/tree
 
 # 8. Start the Plumber API server
 #pr("API.R") |>

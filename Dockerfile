@@ -10,8 +10,8 @@ RUN R -e "install.packages(c('plumber', 'dplyr', 'tidyr', 'ranger', 'recipes', '
 
 # copy myAPI.R from the current directory into the container
 COPY API.R /app/API.R
-COPY /data/NHANES_EnergyDrinks_BP_ages18-29.csv /app/NHANES.csv
-COPY Project3_files/figure-html/unnamed-chunk-8-1.png /app/tree_plot.png
+COPY /data/NHANES_EnergyDrinks_BP_ages18-29.csv /app/NHANES_EnergyDrinks_BP_ages18-29.csv
+COPY Project3_files/figure-html/unnamed-chunk-8-1.png /app/unnamed-chunk-8-1.png
 
 WORKDIR /app
 
